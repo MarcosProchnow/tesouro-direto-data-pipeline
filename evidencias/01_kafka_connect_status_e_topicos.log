@@ -1,0 +1,8 @@
+{"name":"postg-connector-ipca","connector":{"state":"RUNNING","worker_id":"connect:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"connect:8083"}],"type":"source"}
+{"name":"postg-connector","connector":{"state":"RUNNING","worker_id":"connect:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"connect:8083"}],"type":"source"}
+Topic: postgres-dadostesouroipca	TopicId: z8qSxBc_RxeVz-VKMHOFgA	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: postgres-dadostesouroipca	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+postgres-dadostesouroipca:0:19176
+Topic: postgres-dadostesouropre	TopicId: vAvaMKBYRG-6SaskDtkLBw	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: postgres-dadostesouropre	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+postgres-dadostesouropre:0:28410

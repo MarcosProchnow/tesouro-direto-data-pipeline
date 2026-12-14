@@ -1,0 +1,46 @@
+== edd-desafio-xpe-2612-01: bucket policy aplicada
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowWriteAccess",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::XXXXXXXXXXXX:user/edd-desafio"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::edd-desafio-xpe-2612-01",
+        "arn:aws:s3:::edd-desafio-xpe-2612-01/*"
+      ]
+    }
+  ]
+}
+== edd-desafio-xpe-2612-02: bucket policy aplicada
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowWriteAccess",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::XXXXXXXXXXXX:user/edd-desafio"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::edd-desafio-xpe-2612-02",
+        "arn:aws:s3:::edd-desafio-xpe-2612-02/*"
+      ]
+    }
+  ]
+}

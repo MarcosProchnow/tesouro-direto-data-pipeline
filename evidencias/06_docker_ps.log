@@ -1,0 +1,9 @@
+NAMES             IMAGE                                   STATUS
+ksqldb-cli        confluentinc/cp-ksqldb-cli:7.0.0        Up 25 seconds
+ksqldb-server     confluentinc/cp-ksqldb-server:7.0.0     Up 25 seconds
+rest-proxy        confluentinc/cp-kafka-rest:7.0.0        Up 25 seconds
+connect           connect-custom:1.0.0                    Up 28 minutes (healthy)
+schema-registry   confluentinc/cp-schema-registry:7.0.0   Up About an hour
+broker            confluentinc/cp-kafka:7.0.0             Up About an hour
+zookeeper         confluentinc/cp-zookeeper:7.0.0         Up About an hour
+postgres          postgres:13.2                           Up About an hour

@@ -1,0 +1,21 @@
+# segredos
+.env*
+!.env.example
+*.pem
+credentials*
+*_accessKeys.csv
+# dependências pesadas / geradas
+jars/
+*.jar
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint*/
+data/
+*.csv
+.DS_Store
+.idea/
+.vscode/

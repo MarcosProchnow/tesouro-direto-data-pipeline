@@ -1,0 +1,14 @@
+s3://edd-desafio-xpe-2612-01: 20 objetos, 3.9 MB
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000000000.json 205213
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000001000.json 205240
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000002000.json 205073
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000003000.json 205493
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000018000.json 202783
+   raw-data/ipca/kafka/postgres-dadostesouroipca/partition=0/postgres-dadostesouroipca+0+0000019000.json 35611
+s3://edd-desafio-xpe-2612-02: 30 objetos, 6.0 MB
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000000000.json 211496
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000001000.json 211484
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000002000.json 211513
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000003000.json 211254
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000027174.json 211530
+   raw-data/pre/kafka/postgres-dadostesouropre/partition=0/postgres-dadostesouropre+0+0000028174.json 49927

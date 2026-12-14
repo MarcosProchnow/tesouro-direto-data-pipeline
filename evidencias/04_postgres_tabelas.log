@@ -1,0 +1,10 @@
+             t             | count 
+---------------------------+-------
+ gold_tesouro_por_tipo     |     2
+ gold_tesouro_resumo_anual |    45
+ silver_tesouro_ipca       | 19176
+ bronze_tesouro_ipca       | 19176
+ silver_tesouro_pre        | 28410
+ bronze_tesouro_pre        | 28410
+(6 rows)
+

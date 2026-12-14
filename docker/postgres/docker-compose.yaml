@@ -1,0 +1,16 @@
+services:
+
+  postgres:
+    image: postgres:13.2
+    ports:
+      - 5432:5432
+    hostname: postgres
+    container_name: postgres
+    environment: 
+      POSTGRES_PASSWORD: postgres
+    networks:
+      - proxynet
+
+networks:
+  proxynet:
+    name: custom_network

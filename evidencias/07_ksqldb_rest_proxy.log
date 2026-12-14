@@ -1,0 +1,28 @@
+### ksqlDB (via ksqldb-cli)
+ksqlDB, Copyright 2017-2021 Confluent Inc.
+CLI v7.0.0, Server v7.0.0 located at http://ksqldb-server:8088
+Server Status: RUNNING
+Having trouble? Type 'help' (case-insensitive) for a rundown of how things work!
+ksql> 
+ Kafka Topic                 | Partitions | Partition Replicas 
+ default_ksql_processing_log | 1          | 1                  
+ docker-connect-configs      | 1          | 1                  
+ docker-connect-offsets      | 25         | 1                  
+ docker-connect-status       | 5          | 1                  
+ postgres-dadostesouroipca   | 1          | 1                  
+ postgres-dadostesouropre    | 1          | 1                  
+ksql> 
+ Connector Name         | Type   | Class                                         | Status                      
+ postg-connector-ipca   | SOURCE | io.confluent.connect.jdbc.JdbcSourceConnector | RUNNING (1/1 tasks RUNNING) 
+ postg-connector        | SOURCE | io.confluent.connect.jdbc.JdbcSourceConnector | RUNNING (1/1 tasks RUNNING) 
+ customers-s3-sink-pre  | SINK   | io.confluent.connect.s3.S3SinkConnector       | RUNNING (1/1 tasks RUNNING) 
+ customers-s3-sink-ipca | SINK   | io.confluent.connect.s3.S3SinkConnector       | RUNNING (1/1 tasks RUNNING) 
+ksql> Key format: ¯\_(ツ)_/¯ - no data processed
+Value format: AVRO
+rowtime: 2026/12/14 13:13:37.872 Z, key: <null>, value: {"CompraManha": 7.11, "VendaManha": 7.23, "PUCompraManha": 1362.21, "PUVendaManha": 1333.72, "PUBaseManha": 1333.72, "Data_Vencimento": 2378419200000, "Data_Base": 1796947200000, "Tipo": "IPCA", "dt_update": 1797235487038}, partition: 0
+rowtime: 2026/12/14 13:13:37.875 Z, key: <null>, value: {"CompraManha": 7.53, "VendaManha": 7.65, "PUCompraManha": 3180.59, "PUVendaManha": 3158.59, "PUBaseManha": 3158.59, "Data_Vencimento": 1976140800000, "Data_Base": 1796947200000, "Tipo": "IPCA", "dt_update": 1797235487039}, partition: 0
+Topic printing ceased
+ksql> Exiting ksqlDB.
+
+### REST Proxy: GET /topics
+["docker-connect-status","_confluent-ksql-default__command_topic","postgres-dadostesouroipca","default_ksql_processing_log","docker-connect-configs","postgres-dadostesouropre","_schemas","docker-connect-offsets"]

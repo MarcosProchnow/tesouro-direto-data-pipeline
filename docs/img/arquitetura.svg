@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/></marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.12"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="url(#bg)"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">Arquitetura do pipeline — Tesouro Direto</text>
+  <text x="40" y="78" font-size="14" fill="#64748b">Ingestão incremental (CDC por timestamp) · Data Lake no S3 · Arquitetura Medallion com Spark</text>
+
+  <!-- docker boundary -->
+  <rect x="215" y="110" width="520" height="250" rx="14" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <text x="232" y="132" font-size="12" font-weight="600" fill="#64748b">docker-compose (local)</text>
+  <!-- aws boundary -->
+  <rect x="770" y="110" width="400" height="380" rx="14" fill="none" stroke="#f59e0b" stroke-dasharray="6 5"/>
+  <text x="787" y="132" font-size="12" font-weight="600" fill="#b45309">AWS · Amazon S3 (us-east-1)</text>
+
+  <!-- source -->
+  <g filter="url(#s)"><rect x="30" y="170" width="160" height="120" rx="12" fill="#fff"/></g>
+  <rect x="30" y="170" width="160" height="6" rx="3" fill="#0ea5e9"/>
+  <text x="110" y="207" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Tesouro</text>
+  <text x="110" y="226" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Transparente</text>
+  <text x="110" y="250" font-size="12" fill="#64748b" text-anchor="middle">CSV · API CKAN</text>
+  <text x="110" y="268" font-size="12" fill="#64748b" text-anchor="middle">Python + pandas</text>
+
+  <!-- postgres -->
+  <g filter="url(#s)"><rect x="235" y="170" width="140" height="120" rx="12" fill="#fff"/></g>
+  <rect x="235" y="170" width="140" height="6" rx="3" fill="#336791"/>
+  <text x="305" y="210" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">PostgreSQL</text>
+  <text x="305" y="234" font-size="12" fill="#64748b" text-anchor="middle">dadostesouroipca</text>
+  <text x="305" y="252" font-size="12" fill="#64748b" text-anchor="middle">dadostesouropre</text>
+  <text x="305" y="274" font-size="11" fill="#94a3b8" text-anchor="middle">47.586 linhas</text>
+
+  <!-- kafka -->
+  <g filter="url(#s)"><rect x="405" y="155" width="310" height="150" rx="12" fill="#fff"/></g>
+  <rect x="405" y="155" width="310" height="6" rx="3" fill="#111827"/>
+  <text x="560" y="188" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Apache Kafka · Kafka Connect</text>
+  <rect x="420" y="203" width="135" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="487" y="221" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">JDBC Source</text>
+  <text x="487" y="238" font-size="11" fill="#64748b" text-anchor="middle">mode=timestamp</text>
+  <rect x="565" y="203" width="135" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="632" y="221" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">S3 Sink</text>
+  <text x="632" y="238" font-size="11" fill="#64748b" text-anchor="middle">JSON · flush 1000</text>
+  <text x="560" y="272" font-size="11" fill="#64748b" text-anchor="middle">tópicos postgres-dadostesouro{ipca,pre}</text>
+  <text x="560" y="289" font-size="11" fill="#64748b" text-anchor="middle">Avro + Schema Registry · ZooKeeper</text>
+
+  <!-- medallion -->
+  <g filter="url(#s)"><rect x="800" y="148" width="340" height="62" rx="12" fill="#fff"/></g>
+  <rect x="800" y="148" width="8" height="62" rx="4" fill="#64748b"/>
+  <text x="826" y="174" font-size="15" font-weight="700" fill="#334155">Landing · raw-data/</text>
+  <text x="826" y="195" font-size="12" fill="#64748b">JSON bruto do Kafka Connect (S3 Sink)</text>
+
+  <g filter="url(#s)"><rect x="800" y="228" width="340" height="62" rx="12" fill="#fff"/></g>
+  <rect x="800" y="228" width="8" height="62" rx="4" fill="#b45309"/>
+  <text x="826" y="254" font-size="15" font-weight="700" fill="#7c2d12">Bronze · bronze/</text>
+  <text x="826" y="275" font-size="12" fill="#64748b">Parquet, Spark SQL com esquema validado</text>
+
+  <g filter="url(#s)"><rect x="800" y="308" width="340" height="62" rx="12" fill="#fff"/></g>
+  <rect x="800" y="308" width="8" height="62" rx="4" fill="#94a3b8"/>
+  <text x="826" y="334" font-size="15" font-weight="700" fill="#334155">Silver · processed-data/</text>
+  <text x="826" y="355" font-size="12" fill="#64748b">Parquet limpo e tipado, partitionBy(ano_base)</text>
+
+  <g filter="url(#s)"><rect x="800" y="388" width="340" height="62" rx="12" fill="#fff"/></g>
+  <rect x="800" y="388" width="8" height="62" rx="4" fill="#eab308"/>
+  <text x="826" y="414" font-size="15" font-weight="700" fill="#713f12">Gold · analytics/</text>
+  <text x="826" y="435" font-size="12" fill="#64748b">Agregados por título e ano, partitionBy(tipo_titulo)</text>
+
+  <!-- spark -->
+  <g filter="url(#s)"><rect x="405" y="390" width="310" height="100" rx="12" fill="#fff"/></g>
+  <rect x="405" y="390" width="310" height="6" rx="3" fill="#e25a1c"/>
+  <text x="560" y="424" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Apache Spark 3.5 (PySpark + Spark SQL)</text>
+  <text x="560" y="447" font-size="12" fill="#64748b" text-anchor="middle">leitura s3a:// · limpeza · deduplicação</text>
+  <text x="560" y="466" font-size="12" fill="#64748b" text-anchor="middle">agregações · escrita Parquet + JDBC</text>
+
+  <!-- arrows -->
+  <line x1="190" y1="230" x2="231" y2="230" stroke="#5b6472" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="375" y1="230" x2="401" y2="230" stroke="#5b6472" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="715" y1="190" x2="796" y2="180" stroke="#5b6472" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M800 200 C 765 250, 735 370, 717 405" fill="none" stroke="#e25a1c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="744" y="318" font-size="11" fill="#e25a1c" transform="rotate(-72 744 318)">lê landing</text>
+  <line x1="715" y1="420" x2="796" y2="262" stroke="#e25a1c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="715" y1="438" x2="796" y2="342" stroke="#e25a1c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="715" y1="456" x2="796" y2="422" stroke="#e25a1c" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M405 440 C 330 440, 305 380, 305 294" fill="none" stroke="#e25a1c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="232" y="396" font-size="11" fill="#e25a1c">bronze/silver/gold</text>
+  <text x="250" y="410" font-size="11" fill="#e25a1c">via JDBC</text>
+</svg>
